@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-tarefas
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: senha123      # senha do root
+      MYSQL_DATABASE: tarefasdb          # banco inicial
+      MYSQL_USER: usuario                # cria um usuário extra
+      MYSQL_PASSWORD: senhausuario       # senha do usuário extra
+    ports:
+      - "3306:3306"  # expõe na máquina local
+    volumes:
+      - db_data:/var/lib/mysql           # persiste os dados
+
+volumes:
+  db_data:
